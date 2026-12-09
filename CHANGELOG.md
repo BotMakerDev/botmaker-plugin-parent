@@ -5,6 +5,12 @@ All notable changes to `botmaker-plugin-parent`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). The release refuses to cut a version with no section here.
 
+## [Unreleased]
+
+### Changed
+
+- CI installs botmaker-bot-api before the contract, which depends on it.
+
 ## [0.8.0] — 2026-11-30
 
 ### Changed
