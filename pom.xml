@@ -36,7 +36,11 @@
       (umbrella docs/refactor/24-plugin-platform.md §10).
 
       NOT the JitPack repository: a child resolves this parent from its own <repositories>, so it declares
-      jitpack.io itself, and a repository declared here would be one the child could never reach in time.
+      jitpack.io itself, and a repository declared here would be one the child could never reach in time. The
+      plugin repository below is another matter: it is read only once this parent is resolved, and Maven fetches
+      a build plugin's dependencies (the weaver, in the contract) from plugin repositories alone.
+
+      A plugin that pins a contract older than the weaver (v0.22.0 and before) sets botmaker.weave.skip to true.
 
       NOT `botmaker.plugin`, a <name> or anything that identifies one plugin: <properties> are inherited, and
       a plugin's identity is its own pom's.
@@ -53,7 +57,15 @@
         <botmaker.asset.url></botmaker.asset.url>
         <botmaker.asset.sha256></botmaker.asset.sha256>
         <botmaker.asset.into></botmaker.asset.into>
+        <botmaker.weave.skip>false</botmaker.weave.skip>
     </properties>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </pluginRepository>
+    </pluginRepositories>
 
     <dependencyManagement>
         <dependencies>
@@ -106,6 +118,43 @@
         </pluginManagement>
 
         <plugins>
+            <!--
+              Weaves the plugin's compiled classes (spec 2026-12-11-recorded-chains-design.md): every public method
+              answering its own type records its call in bot-api's Chains, and every value type gets a $named
+              reference, so the host reads and writes the plugin's values as the calls that built them. The
+              plugin's author writes nothing for it. The weaver is a JDK-only class of the contract, run in Maven's
+              JVM; a rerun changes nothing. 3.6.4 needs Maven 3.6.3, under JitPack's 3.9.9.
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.4</version>
+                <executions>
+                    <execution>
+                        <id>weave-chains</id>
+                        <phase>process-classes</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${botmaker.weave.skip}</skip>
+                            <mainClass>com.botmaker.plugin.api.value.weave.Weaver</mainClass>
+                            <arguments>
+                                <argument>${project.build.outputDirectory}</argument>
+                            </arguments>
+                            <includeProjectDependencies>false</includeProjectDependencies>
+                            <includePluginDependencies>true</includePluginDependencies>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>com.github.BotMakerDev</groupId>
+                        <artifactId>botmaker-studio-api</artifactId>
+                        <version>${botmaker.studioapi.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
             <!--
               The -sources.jar beside every plugin jar: @Migrate has source retention, so a plugin's migration
               rules (beside a @Deprecated(forRemoval = true) element) reach Studio only in its sources, which
