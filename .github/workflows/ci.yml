@@ -36,6 +36,19 @@ jobs:
           repository: BotMakerDev/botmaker-plugin-toolkit
           path: .deps/botmaker-plugin-toolkit
 
+      # java and plugin-host, which the pom manages (2026-12-14): host builds on java.
+      - name: Check out botmaker-java
+        uses: actions/checkout@v7
+        with:
+          repository: BotMakerDev/botmaker-java
+          path: .deps/botmaker-java
+
+      - name: Check out botmaker-plugin-host
+        uses: actions/checkout@v7
+        with:
+          repository: BotMakerDev/botmaker-plugin-host
+          path: .deps/botmaker-plugin-host
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -43,12 +56,14 @@ jobs:
           cache: maven
 
       # RETRIED — Maven Central answers 429 to GitHub-hosted runners; see .github/mvn-retry.sh.
-      - name: Install the two upstreams (their main -SNAPSHOT)
+      - name: Install the upstreams (their main -SNAPSHOT)
         run: |
           source .github/mvn-retry.sh
           mvn_retry mvn -B -f .deps/botmaker-bot-api/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-studio-api/pom.xml install -DskipTests
           mvn_retry mvn -B -f .deps/botmaker-plugin-toolkit/pom.xml install -DskipTests
+          mvn_retry mvn -B -f .deps/botmaker-java/pom.xml install -DskipTests
+          mvn_retry mvn -B -f .deps/botmaker-plugin-host/pom.xml install -DskipTests
 
       - name: Install, and resolve what a plugin inherits
         run: |
