@@ -15,17 +15,12 @@ flatten 1.4.1 `oss` keeping `repositories` and `properties`, and antrun 3.1.0 co
 Studio reads a plugin's `@Migrate` rules (2026-10-28). antrun also unpacks one pinned zip into the jar
 (2026-11-26): `botmaker.asset.url`, `botmaker.asset.sha256` and `botmaker.asset.into`, off while the sha256 is
 empty; the download is kept in the local repository under its hash, so an offline build needs it there already.
-`exec-maven-plugin` 3.6.4 runs the contract's `value.weave.Weaver` over the compiled classes at `process-classes`
-(2026-12-11, spec `2026-12-11-recorded-chains-design.md`): links and factories record their calls in bot-api's
-`Chains`, value types get a `$named` reference; a rerun changes nothing, so a weaver change needs `mvn clean`.
-`botmaker.weave.skip` turns it off for a plugin pinning a contract older than the weaver (v0.22.0 and before).
+The weave step (2026-12-11) is gone (2026-12-14): a plugin's values are edited as the bot wrote them, an `Expr`.
 
 ## Rules
 
 - **Nothing that identifies one plugin**: no `botmaker.plugin`, no `<name>`. `<properties>` are inherited.
-- **No `<repositories>`**: a child finds this parent through its own, so it declares jitpack.io itself. One
-  `<pluginRepository>`, jitpack.io: Maven fetches the weaver (the contract, a build plugin's dependency) from
-  plugin repositories alone, and reads this one once the parent is resolved.
+- **No `<repositories>`**: a child finds this parent through its own, so it declares jitpack.io itself.
 - **flatten is in `<plugins>`, not only `<pluginManagement>`**, so every child runs it; this pom is not
   replaced by its flattened copy (`updatePomFile` is false for packaging `pom`).
 - **Pins move only by the release library** (`botmaker.studioapi.version`, `botmaker.plugintoolkit.version`),

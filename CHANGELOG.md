@@ -7,13 +7,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-### Added
-
-- Every plugin's build weaves its classes at `process-classes` (`exec-maven-plugin` 3.6.4 running the contract's
-  `Weaver`), so the host reads and writes its values as the calls that built them; the plugin's author writes
-  nothing for it. `botmaker.weave.skip` turns it off for a plugin pinning an older contract; jitpack.io is a plugin
-  repository, which Maven needs to fetch the weaver.
-
 ### Changed
 
 - CI installs botmaker-bot-api before the contract, which depends on it.
