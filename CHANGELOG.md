@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- `botmaker-plugin-host` and `botmaker-java` pinned (2026-12-14), version only: a plugin declares both at `test`
+  with no version and tests its editor's edit with `Exprs.read` and `Exprs.write`. No managed scope, so a plugin
+  that gets them through the SDK keeps them at run time. This parent is now tagged after both.
+
 ### Changed
 
 - CI installs botmaker-bot-api before the contract, which depends on it.

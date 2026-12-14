@@ -23,7 +23,12 @@ The weave step (2026-12-11) is gone (2026-12-14): a plugin's values are edited a
 - **No `<repositories>`**: a child finds this parent through its own, so it declares jitpack.io itself.
 - **flatten is in `<plugins>`, not only `<pluginManagement>`**, so every child runs it; this pom is not
   replaced by its flattened copy (`updatePomFile` is false for packaging `pom`).
-- **Pins move only by the release library** (`botmaker.studioapi.version`, `botmaker.plugintoolkit.version`),
+- **plugin-host and botmaker-java are managed by version only** (2026-12-14, plan
+  `2026-12-13-plugin-expressions.md` phase 12): a plugin's test reads and writes an `Expr` through plugin-host's
+  `Exprs`, declared at `test` by the plugin. Never a managed scope: it would also apply where a plugin gets both
+  through the SDK, which needs them at run time. So this parent is tagged after both.
+- **Pins move only by the release library** (`botmaker.studioapi.version`, `botmaker.plugintoolkit.version`,
+  `botmaker.pluginhost.version`, `botmaker.java.version`),
   like every module's. A child pins this module by its `<parent><version>`, which the release library moves as a
   literal (`PomVersions.parentVersion`): any Maven mojo would first resolve the `-SNAPSHOT` parent it replaces.
 - Every pin is held to JitPack's Maven 3.9.9 ceiling (umbrella § JitPack).

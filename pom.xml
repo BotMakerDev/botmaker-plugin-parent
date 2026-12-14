@@ -48,6 +48,8 @@
         <!-- Each upstream's main version; a release commit sets the released one (doc 43). -->
         <botmaker.studioapi.version>0.22.1-SNAPSHOT</botmaker.studioapi.version>
         <botmaker.plugintoolkit.version>0.19.1-SNAPSHOT</botmaker.plugintoolkit.version>
+        <botmaker.pluginhost.version>0.15.1-SNAPSHOT</botmaker.pluginhost.version>
+        <botmaker.java.version>0.5.1-SNAPSHOT</botmaker.java.version>
         <!-- One zip another build released, unpacked into the jar (the pinned-asset step below). Off while the
              sha256 is empty. `into` is a folder inside the jar, replaced whole. -->
         <botmaker.asset.url></botmaker.asset.url>
@@ -79,6 +81,22 @@
                 <artifactId>javafx-controls</artifactId>
                 <version>${javafx.version}</version>
                 <scope>provided</scope>
+            </dependency>
+            <!--
+              What a plugin's test reads an Expr from and writes it back with (plugin-host's Exprs), and the host
+              behind Expr.of and Expr.call (botmaker-java), pinned with the contract. A version only: a managed
+              scope would also apply to both where a plugin gets them through the SDK, which needs them at run
+              time. A plugin that tests an edit declares both itself at `test`.
+            -->
+            <dependency>
+                <groupId>com.github.BotMakerDev</groupId>
+                <artifactId>botmaker-plugin-host</artifactId>
+                <version>${botmaker.pluginhost.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.BotMakerDev</groupId>
+                <artifactId>botmaker-java</artifactId>
+                <version>${botmaker.java.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
