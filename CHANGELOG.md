@@ -5,6 +5,13 @@ All notable changes to `botmaker-plugin-parent`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). The release refuses to cut a version with no section here.
 
+## [0.9.1] — 2026-12-15
+
+### Changed
+
+- Built against botmaker-plugin-host 0.16.1 (was 0.16.0).
+- Built against botmaker-java 0.6.1 (was 0.6.0).
+
 ## [0.9.0] — 2026-12-14
 
 ### Added
