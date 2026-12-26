@@ -5,6 +5,12 @@ All notable changes to `botmaker-plugin-parent`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this module uses
 [semantic versioning](https://semver.org/). The release refuses to cut a version with no section here.
 
+## [Unreleased]
+
+### Changed
+
+- Takes the plugin contract, the toolkit, the plugin host and botmaker-java of the same release.
+
 ## [0.10.1] — 2026-12-23
 
 ### Changed
